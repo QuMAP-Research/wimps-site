@@ -60,13 +60,19 @@
     /* pitch slideshow */
     #pitch { 
         clear: both; 
-        height: 296px; 
+        /* The slides are absolutely positioned and as wide as the window, so
+           reserve the height they really take up (images are 1783 x 524).
+           With a fixed height, the banner covers the title on wide screens. */
+        height: calc(100vw * 524 / 1783);
         background: url(../images/shadow.png) no-repeat left bottom;
         margin: 0 0 25px;
     }
     #slideshow {
         position:left;
-        height: 310px;
+        height: 100%;
+    }
+    #slideshow > div {
+        width: 100%;
     }
     #slideshow img {
         float: left;
